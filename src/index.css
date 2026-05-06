@@ -1,0 +1,90 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  font-family: 'Montserrat', sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+  color-scheme: dark;
+  color: rgba(255, 255, 255, 0.87);
+  background-color: #08142b;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background-color: #08142b;
+  overflow-x: hidden;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #08142b;
+}
+::-webkit-scrollbar-thumb {
+  background: #00e5ff44;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #00e5ff88;
+}
+
+/* Glow utilities */
+.glow-cyan {
+  box-shadow: 0 0 20px #00e5ff33, 0 0 40px #00e5ff15;
+}
+.glow-text {
+  text-shadow: 0 0 20px #00e5ff88;
+}
+.border-glow {
+  border-color: #00e5ff55;
+  box-shadow: 0 0 10px #00e5ff22;
+}
+
+/* ── Brand Carousel ─────────────────────────────────── */
+@keyframes brand-scroll {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(calc(var(--scroll-width, 50%) * -1)); }
+}
+.brand-scroll-track {
+  animation: brand-scroll 60s linear infinite;
+  will-change: transform;
+}
+@keyframes shine-sweep {
+  0%   { transform: skewX(-20deg) translateX(-150%); }
+  100% { transform: skewX(-20deg) translateX(250%); }
+}
+.animate-shine {
+  animation: shine-sweep 0.8s ease-out forwards;
+}
+
+/* Hide default cursor on desktop when custom cursor active */
+@media (hover: hover) and (pointer: fine) {
+  *, *::before, *::after {
+    cursor: none !important;
+  }
+}
